@@ -191,27 +191,52 @@ class FastFoodApp {
         }
     }
 
-    setupMenuBanners() {
-        // Функции для кнопок в баннерах меню
-        window.scrollToNewBurger = () => {
-            // Активируем фильтр "Бургеры"
-            const burgerFilter = document.querySelector('.filter:nth-child(3)'); // Бургеры - третий фильтр
-            if (burgerFilter) {
-                burgerFilter.click();
+setupMenuBanners() {
+    window.scrollToNewBurger = () => {
+        console.log('🎯 Улучшенный скролл к Дабл Бургеру');
+        
+        // 1. Активируем фильтр бургеров
+        const filters = document.querySelectorAll('.filter');
+        filters.forEach(filter => {
+            if (filter.textContent.trim().toLowerCase() === 'бургеры') {
+                filter.click();
             }
+        });
 
-            // Ждем немного пока применится фильтр и скроллим к бургерам
-            setTimeout(() => {
-                const burgersSection = document.querySelector('[data-category="бургеры"]');
-                if (burgersSection) {
-                    burgersSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                    
-                    // Подсвечиваем Дабл Бургер
-                    this.highlightNewBurger();
-                }
-            }, 300);
-        };
-    }
+        // 2. Даем время на применение фильтра
+        setTimeout(() => {
+            // Ищем все видимые бургеры после фильтрации
+            const visibleBurgers = Array.from(document.querySelectorAll('.menu-item'))
+                .filter(item => item.style.display !== 'none');
+            
+            console.log('🍔 Видимые бургеры:', visibleBurgers.length);
+            
+            // Ищем Дабл Бургер среди видимых
+            const doubleBurger = visibleBurgers.find(item => {
+                const name = item.querySelector('h3')?.textContent;
+                return name && name.toLowerCase().includes('дабл');
+            });
+
+            if (doubleBurger) {
+                // Вычисляем позицию для скролла
+                const elementPosition = doubleBurger.getBoundingClientRect().top + window.pageYOffset;
+                const offsetPosition = elementPosition - 100; // Отступ сверху
+                
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: 'smooth'
+                });
+                
+                // Подсветка
+                this.highlightNewBurger();
+                
+            } else {
+                console.log('⚠️ Дабл Бургер не найден, скроллим к меню');
+                document.querySelector('.menu-section')?.scrollIntoView({ behavior: 'smooth' });
+            }
+        }, 600);
+    };
+}
 
    highlightNewBurger() {
     const menuItems = document.querySelectorAll('.menu-item');
