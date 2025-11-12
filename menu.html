@@ -52,19 +52,19 @@
                     <button class="filter">Напитки</button>
                 </div>
 
-<!-- Банеры в меню -->
-<section class="banners-menu">
-    <div class="container">
-        <div class="banner banner-new">
-            <div class="banner-content">
-                <div style="font-size: 40px; margin-bottom: 10px;">🍔</div>
-                <h3>Новинка! Дабл Бургер</h3>
-                <p>Попробуйте наш новый бургер с двойной котлетой и беконом</p>
-                <button class="btn" onclick="scrollToNewBurger()">Попробовать сейчас</button>
-            </div>
-        </div>
-    </div>
-</section>
+                <section class="banners-menu">
+                    <div class="container">
+                        <div class="banner banner-new">
+                            <div class="banner-content">
+                                <div style="font-size: 40px; margin-bottom: 10px;">🍔</div>
+                                <h3>Новинка! Дабл Бургер</h3>
+                                <p>Попробуйте наш новый бургер с двойной котлетой и беконом</p>
+                                
+                                <button class="btn" onclick="scrollToDoubleBurger()">Попробовать сейчас</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
                 
                 <div class="menu-grid">
                     <!-- Комбо -->
@@ -175,9 +175,10 @@
                         </div>
                     </div>
                     
-                    <div class="menu-item">
+                    <!-- ДАБЛ БУРГЕР С ЯКОРЕМ -->
+                    <div class="menu-item" data-category="бургеры" id="double-burger">
                         <div class="item-image">
-                            <img src="images/burger-double.png" alt="Дабл бургер">
+                            <img src="images/burger-double.png" alt="Дабл бургер" onerror="this.src='images/placeholder-food.png'">
                         </div>
                         <div class="item-info">
                             <h3>Дабл Бургер</h3>
@@ -186,6 +187,7 @@
                             <button class="add-btn" data-price="389">В корзину</button>
                         </div>
                     </div>
+
 
 
 

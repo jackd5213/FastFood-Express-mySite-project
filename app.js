@@ -192,91 +192,94 @@ class FastFoodApp {
     }
 
 setupMenuBanners() {
-    window.scrollToNewBurger = () => {
-        console.log('🎯 Улучшенный скролл к Дабл Бургеру');
+    // Надежная функция скролла через якорь
+    window.scrollToDoubleBurger = () => {
+        console.log('🎯 Скролл к Дабл Бургеру через якорь');
         
-        // 1. Активируем фильтр бургеров
-        const filters = document.querySelectorAll('.filter');
-        filters.forEach(filter => {
-            if (filter.textContent.trim().toLowerCase() === 'бургеры') {
-                filter.click();
-            }
-        });
-
-        // 2. Даем время на применение фильтра
+        // 1. Убеждаемся, что все товары видны (активируем фильтр "Все")
+        const allFilter = document.querySelector('.filter');
+        if (allFilter && !allFilter.classList.contains('active')) {
+            allFilter.click();
+        }
+        
+        // 2. Ждем применения фильтра
         setTimeout(() => {
-            // Ищем все видимые бургеры после фильтрации
-            const visibleBurgers = Array.from(document.querySelectorAll('.menu-item'))
-                .filter(item => item.style.display !== 'none');
+            // 3. Ищем элемент по якорю
+            const doubleBurger = document.getElementById('double-burger');
             
-            console.log('🍔 Видимые бургеры:', visibleBurgers.length);
-            
-            // Ищем Дабл Бургер среди видимых
-            const doubleBurger = visibleBurgers.find(item => {
-                const name = item.querySelector('h3')?.textContent;
-                return name && name.toLowerCase().includes('дабл');
-            });
-
             if (doubleBurger) {
-                // Вычисляем позицию для скролла
-                const elementPosition = doubleBurger.getBoundingClientRect().top + window.pageYOffset;
-                const offsetPosition = elementPosition - 100; // Отступ сверху
+                console.log('✅ Якорь найден, скроллим...');
                 
-                window.scrollTo({
-                    top: offsetPosition,
-                    behavior: 'smooth'
+                // Плавный скролл к элементу
+                doubleBurger.scrollIntoView({ 
+                    behavior: 'smooth',
+                    block: 'center',
+                    inline: 'nearest'
                 });
                 
-                // Подсветка
-                this.highlightNewBurger();
+                // Подсветка элемента
+                this.highlightDoubleBurger(doubleBurger);
                 
             } else {
-                console.log('⚠️ Дабл Бургер не найден, скроллим к меню');
-                document.querySelector('.menu-section')?.scrollIntoView({ behavior: 'smooth' });
+                console.log('❌ Якорь не найден, ищем по тексту...');
+                // Резервный поиск по тексту
+                this.findAndScrollToDoubleBurger();
             }
-        }, 600);
+        }, 200);
     };
-}
-
-// Простая функция без фильтрации
-window.scrollToDoubleBurger = function() {
-    console.log('🚀 Простой скролл к Дабл Бургеру');
     
-    // Создаем якорь если его нет
-    let target = document.getElementById('double-burger');
-    
-    if (!target) {
-        // Ищем по тексту
-        const items = document.querySelectorAll('.menu-item');
-        for (let item of items) {
+    // Резервная функция поиска по тексту
+    window.findAndScrollToDoubleBurger = () => {
+        const menuItems = document.querySelectorAll('.menu-item');
+        let targetElement = null;
+        
+        for (let item of menuItems) {
             const title = item.querySelector('h3');
-            if (title && (title.textContent.includes('Дабл') || title.textContent.includes('Двойной'))) {
-                target = item;
-                // Создаем якорь для будущих кликов
-                target.id = 'double-burger';
+            if (title && title.textContent.includes('Дабл Бургер')) {
+                targetElement = item;
+                // Создаем якорь для будущего использования
+                item.id = 'double-burger';
                 break;
             }
         }
-    }
+        
+        if (targetElement) {
+            targetElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            this.highlightDoubleBurger(targetElement);
+        } else {
+            // Последний запасной вариант
+            this.scrollToBurgersSection();
+        }
+    };
+}
+
+// Функция подсветки Дабл Бургера
+highlightDoubleBurger(element) {
+    // Добавляем класс подсветки
+    element.classList.add('double-burger-highlight');
     
-    if (target) {
-        // Простой скролл
-        target.scrollIntoView({ 
-            behavior: 'smooth',
-            block: 'center'
-        });
+    // Создаем эффект пульсации
+    let pulseCount = 0;
+    const pulseInterval = setInterval(() => {
+        element.classList.toggle('double-burger-pulse');
+        pulseCount++;
         
-        // Подсветка
-        target.style.boxShadow = '0 0 0 3px #e74c3c';
-        setTimeout(() => {
-            target.style.boxShadow = '';
-        }, 3000);
-        
-    } else {
-        // Запасной вариант - скролл к началу меню
-        document.querySelector('.menu-grid').scrollIntoView({ behavior: 'smooth' });
+        if (pulseCount >= 6) { // 3 пульсации
+            clearInterval(pulseInterval);
+            element.classList.remove('double-burger-highlight', 'double-burger-pulse');
+        }
+    }, 400);
+}
+
+// Запасная функция скролла к разделу бургеров
+scrollToBurgersSection() {
+    const burgerItems = document.querySelectorAll('[data-category="бургеры"]');
+    if (burgerItems.length > 0) {
+        burgerItems[0].scrollIntoView({ behavior: 'smooth' });
     }
-};
+}
+
+
    highlightNewBurger() {
     const menuItems = document.querySelectorAll('.menu-item');
     menuItems.forEach(item => {
