@@ -238,6 +238,45 @@ setupMenuBanners() {
     };
 }
 
+// Простая функция без фильтрации
+window.scrollToDoubleBurger = function() {
+    console.log('🚀 Простой скролл к Дабл Бургеру');
+    
+    // Создаем якорь если его нет
+    let target = document.getElementById('double-burger');
+    
+    if (!target) {
+        // Ищем по тексту
+        const items = document.querySelectorAll('.menu-item');
+        for (let item of items) {
+            const title = item.querySelector('h3');
+            if (title && (title.textContent.includes('Дабл') || title.textContent.includes('Двойной'))) {
+                target = item;
+                // Создаем якорь для будущих кликов
+                target.id = 'double-burger';
+                break;
+            }
+        }
+    }
+    
+    if (target) {
+        // Простой скролл
+        target.scrollIntoView({ 
+            behavior: 'smooth',
+            block: 'center'
+        });
+        
+        // Подсветка
+        target.style.boxShadow = '0 0 0 3px #e74c3c';
+        setTimeout(() => {
+            target.style.boxShadow = '';
+        }, 3000);
+        
+    } else {
+        // Запасной вариант - скролл к началу меню
+        document.querySelector('.menu-grid').scrollIntoView({ behavior: 'smooth' });
+    }
+};
    highlightNewBurger() {
     const menuItems = document.querySelectorAll('.menu-item');
     menuItems.forEach(item => {
