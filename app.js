@@ -213,22 +213,26 @@ class FastFoodApp {
         };
     }
 
-    highlightNewBurger() {
-        // Находим Дабл Бургер по названию
-        const menuItems = document.querySelectorAll('.menu-item');
-        menuItems.forEach(item => {
-            const itemName = item.querySelector('h3').textContent;
-            if (itemName.includes('Дабл Бургер')) {
-                // Добавляем класс подсветки
+   highlightNewBurger() {
+    const menuItems = document.querySelectorAll('.menu-item');
+    menuItems.forEach(item => {
+        const itemName = item.querySelector('h3')?.textContent;
+        if (itemName && itemName.includes('Дабл Бургер')) {
+            // Удаляем старую подсветку
+            item.classList.remove('highlighted-item');
+            
+            // Добавляем новую с задержкой для анимации
+            setTimeout(() => {
                 item.classList.add('highlighted-item');
                 
-                // Убираем подсветку через 3 секунды
+                // Убираем подсветку через 4 секунды
                 setTimeout(() => {
                     item.classList.remove('highlighted-item');
-                }, 3000);
-            }
-        });
-    }
+                }, 4000);
+            }, 300);
+        }
+    });
+}
 
     initMenuPage() {
         console.log('🍔 Инициализация страницы меню');
