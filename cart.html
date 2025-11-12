@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Корзина - FastFood Express</title>
+    <link rel="stylesheet" href="стили.css">
+    <!-- PWA мета-теги -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#e74c3c">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="FastFood Express">
+    <link rel="apple-touch-icon" href="images/icon-192.png">
+    <meta name="msapplication-TileColor" content="#e74c3c">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html" class="logo-link">
+                        <img src="images/logo.jpg" alt="FastFood Express">
+                        <span>FastFood Express</span>
+                    </a>
+                </div>
+                <nav class="nav">
+                    <button class="nav-toggle">☰</button>
+                    <ul class="nav-menu">
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="menu.html">Меню</a></li>
+                        <li><a href="promotions.html">Акции</a></li>
+                        <li><a href="cart.html" class="active">Корзина <span class="cart-count">0</span></a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="cart-section">
+            <div class="container">
+                <div class="cart-header">
+                    <h2>Корзина</h2>
+                    <button class="clear-cart-btn" id="clearCartBtn">
+                        Очистить корзину
+                    </button>
+                </div>
+                
+<!-- Банер в корзине -->
+<section class="cart-banner">
+    <div class="container">
+        <div class="banner banner-delivery">
+            <div class="banner-content">
+                <div style="font-size: 40px; margin-bottom: 10px;">🚚</div>
+                <h3>Бесплатная доставка от 500₽</h3>
+                <p id="deliveryMessage">Добавьте товаров на 500₽ для бесплатной доставки</p>
+                <a href="menu.html" class="btn">Добавить товары</a>
+            </div>
+        </div>
+    </div>
+</section>
+                
+                <div class="cart-items">
+                    <div class="empty-cart">
+                        <p>Корзина пуста</p>
+                        <a href="menu.html" class="btn">Перейти в меню</a>
+                    </div>
+                </div>
+                
+                <div class="order-form">
+                    <h3>Оформление заказа</h3>
+                    <div class="form-group">
+                        <label>Имя *</label>
+                        <input type="text" placeholder="Ваше имя" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Телефон *</label>
+                        <input type="tel" placeholder="+7 (999) 123-45-67" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Адрес доставки *</label>
+                        <textarea placeholder="Улица, дом, квартира" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Комментарий к заказу</label>
+                        <textarea placeholder="Особые пожелания..."></textarea>
+                    </div>
+                    <button class="btn order-btn">Заказать</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2025 FastFood Express</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Акции - FastFood Express</title>
+    <link rel="stylesheet" href="стили.css">
+    <!-- PWA мета-теги -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#e74c3c">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="FastFood Express">
+    <link rel="apple-touch-icon" href="images/icon-192.png">
+    <meta name="msapplication-TileColor" content="#e74c3c">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html" class="logo-link">
+                        <img src="images/logo.jpg" alt="FastFood Express">
+                        <span>FastFood Express</span>
+                    </a>
+                </div>
+                <nav class="nav">
+                    <button class="nav-toggle">☰</button>
+                    <ul class="nav-menu">
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="menu.html">Меню</a></li>
+                        <li><a href="promotions.html" class="active">Акции</a></li>
+                        <li><a href="cart.html">Корзина <span class="cart-count">0</span></a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="promotions-section">
+            <div class="container">
+                <h2>Акции и специальные предложения</h2>
+                
+
+                
+                <div class="promotions-grid">
+                    <div class="promo-card">
+                        <div class="promo-badge">-20%</div>
+                        <h3>Первый заказ</h3>
+                        <p>Скидка 20% по промокоду WELCOME20</p>
+                        <p class="promo-details">Для новых клиентов</p>
+                        <a href="menu.html" class="btn">Заказать</a>
+                    </div>
+                    
+                    <div class="promo-card">
+                        <div class="promo-badge">Бесплатно</div>
+                        <h3>Бесплатная доставка</h3>
+                        <p>При заказе от 500₽</p>
+                        <p class="promo-details">Экономия 150₽</p>
+                        <a href="menu.html" class="btn">Заказать</a>
+                    </div>
+                    
+                    <div class="promo-card">
+                        <div class="promo-badge">📦</div>
+                        <h3>Комbo дня</h3>
+                        <p>Бургер + шаурма + 2 напитка = 599₽</p>
+                        <p class="promo-details">Экономия 150₽</p>
+                        <a href="menu.html" class="btn">Заказать</a>
+                    </div>
+                    
+                    <div class="promo-card">
+                        <div class="promo-badge">🍦</div>
+                        <h3>Мороженое в подарок</h3>
+                        <p>Бесплатное мороженое при заказе от 800₽</p>
+                        <p class="promo-details">На выбор: ваниль, шоколад, клубника</p>
+                        <a href="menu.html" class="btn">Заказать</a>
+                    </div>
+                    
+                    <div class="promo-card">
+                        <div class="promo-badge">🎁</div>
+                        <h3>Счастливые часы</h3>
+                        <p>С 14:00 до 17:00 скидка 15% на всё меню</p>
+                        <p class="promo-details">Ежедневно</p>
+                        <a href="menu.html" class="btn">Заказать</a>
+                    </div>
+                    
+                    <div class="promo-card">
+                        <div class="promo-badge">🌯</div>
+                        <h3>Двойная шаурма</h3>
+                        <p>Вторая шаурма за полцены при покупке первой</p>
+                        <p class="promo-details">Акция действует до конца месяца</p>
+                        <a href="menu.html" class="btn">Заказать</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2025 FastFood Express</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

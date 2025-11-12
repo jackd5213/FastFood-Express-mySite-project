@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FastFood Express</title>
+    <link rel="stylesheet" href="стили.css">
+    <!-- PWA мета-теги -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#e74c3c">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="FastFood Express">
+    <link rel="apple-touch-icon" href="images/icon-192.png">
+    <meta name="msapplication-TileColor" content="#e74c3c">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html" class="logo-link">
+                        <img src="images/logo.jpg" alt="FastFood Express">
+                        <span>FastFood Express</span>
+                    </a>
+                </div>
+                <nav class="nav">
+                    <button class="nav-toggle">☰</button>
+                    <ul class="nav-menu">
+                        <li><a href="index.html" class="active">Главная</a></li>
+                        <li><a href="menu.html">Меню</a></li>
+                        <li><a href="promotions.html">Акции</a></li>
+                        <li><a href="cart.html">Корзина <span class="cart-count">0</span></a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="hero">
+            <div class="container">
+                <div class="greeting">Добро пожаловать!</div>
+                <h1>Вкусный фастфуд с доставкой за 30 минут!</h1>
+                <p>Сочные бургеры, свежая шаурма, хрустящая картошка-фри, вкуснейшее мороженое</p>
+                
+                <div class="hero-features">
+                    <div class="hero-feature">
+                        <span class="feature-emoji">🚚</span>
+                        <span>Бесплатная доставка от 500₽</span>
+                    </div>
+                    <div class="hero-feature">
+                        <span class="feature-emoji">⭐</span>
+                        <span>4.9/5 по отзывам клиентов</span>
+                    </div>
+                    <div class="hero-feature">
+                        <span class="feature-emoji">⚡</span>
+                        <span>Приготовление за 15 минут</span>
+                    </div>
+                </div>
+
+                <div class="hero-buttons">
+                    <a href="promotions.html" class="btn btn-promo">
+                        <span class="btn-emoji">🎁</span>
+                        Смотреть акции
+                        <span class="btn-arrow">→</span>
+                    </a>
+                </div>
+                
+                <div class="promo-timer">
+                    <p>🔥 Скидка 20% только сегодня!</p>
+					<p>У Вас осталось:</p>
+                    <div class="countdown">23:59:59</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="categories">
+            <div class="container">
+                <h2>Меню</h2>
+                <div class="categories-grid">
+                    <a href="menu.html?category=бургеры" class="category-card">
+                        <div class="icon">🍔</div>
+                        <span>Бургеры</span>
+                    </a>
+                    <a href="menu.html?category=шаурма" class="category-card">
+                        <div class="icon">🌯</div>
+                        <span>Шаурма</span>
+                    </a>
+                    <a href="menu.html?category=картофель и снеки" class="category-card">
+                        <div class="icon">🍟</div>
+                        <span>Картофель и снеки</span>
+                    </a>
+                    <a href="menu.html?category=мороженое" class="category-card">
+                        <div class="icon">🍦</div>
+                        <span>Мороженое</span>
+                    </a>
+                    <a href="menu.html?category=напитки" class="category-card">
+                        <div class="icon">🥤</div>
+                        <span>Напитки</span>
+                    </a>
+                    <a href="menu.html?category=комбо" class="category-card">
+                        <div class="icon">📦</div>
+                        <span>Комбо</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Банер с доставкой под меню -->
+        <section class="banners-home">
+            <div class="container">
+                <div class="banner banner-delivery">
+                    <div class="banner-content">
+                        <div style="font-size: 40px; margin-bottom: 10px;">🚚</div>
+                        <h3>Бесплатная доставка</h3>
+                        <p>При заказе от 500₽ - доставка бесплатно! Быстро и вкусно</p>
+                        <a href="menu.html" class="btn">Заказать сейчас</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="container">
+                <h2>Почему выбирают нас?</h2>
+                <div class="features-grid">
+                    <div class="feature">
+                        <div class="feature-icon">🚴</div>
+                        <h3>Быстрая доставка</h3>
+                        <p>Доставляем за 30-45 минут</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">⭐</div>
+                        <h3>Свежие продукты</h3>
+                        <p>Готовим только из качественных ингредиентов</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">💰</div>
+                        <h3>Доступные цены</h3>
+                        <p>Регулярные акции и скидки</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2025 FastFood Express</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

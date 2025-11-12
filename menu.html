@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Меню - FastFood Express</title>
+    <link rel="stylesheet" href="стили.css">
+    <!-- PWA мета-теги -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#e74c3c">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="FastFood Express">
+    <link rel="apple-touch-icon" href="images/icon-192.png">
+    <meta name="msapplication-TileColor" content="#e74c3c">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html" class="logo-link">
+                        <img src="images/logo.jpg" alt="FastFood Express">
+                        <span>FastFood Express</span>
+                    </a>
+                </div>
+                <nav class="nav">
+                    <button class="nav-toggle">☰</button>
+                    <ul class="nav-menu">
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="menu.html" class="active">Меню</a></li>
+                        <li><a href="promotions.html">Акции</a></li>
+                        <li><a href="cart.html">Корзина <span class="cart-count">0</span></a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="menu-section">
+            <div class="container">
+                <h2>Наше меню</h2>
+                
+                <div class="filters">
+                    <button class="filter active">Все</button>
+                    <button class="filter">Комбо</button>
+                    <button class="filter">Бургеры</button>
+                    <button class="filter">Шаурма</button>
+                    <button class="filter">Картофель и снеки</button>
+                    <button class="filter">Мороженое</button>
+                    <button class="filter">Напитки</button>
+                </div>
+
+<!-- Банеры в меню -->
+<section class="banners-menu">
+    <div class="container">
+        <div class="banner banner-new">
+            <div class="banner-content">
+                <div style="font-size: 40px; margin-bottom: 10px;">🍔</div>
+                <h3>Новинка! Дабл Бургер</h3>
+                <p>Попробуйте наш новый бургер с двойной котлетой и беконом</p>
+                <button class="btn" onclick="scrollToNewBurger()">Попробовать сейчас</button>
+            </div>
+        </div>
+    </div>
+</section>
+                
+                <div class="menu-grid">
+                    <!-- Комбо -->
+                    <div class="menu-item">
+                        <div class="item-image">
+                            <img src="images/combo-classic.png" alt="Комбо Классик">
+                        </div>
+                        <div class="item-info">
+                            <h3>Комбо "Классик"</h3>
+                            <p class="description"><strong>Классический бургер</strong> + Картошка фри + Напиток на выбор</p>
+                            
+                            <div class="size-selector">
+                                <label class="size-option">
+                                    <input type="radio" name="combo1-size" value="small" checked>
+                                    <span class="size-label">Стандарт</span>
+                                    <span class="size-price">499 ₽</span>
+                                </label>
+                                <label class="size-option">
+                                    <input type="radio" name="combo1-size" value="large">
+                                    <span class="size-label">Большое</span>
+                                    <span class="size-price">599 ₽</span>
+                                </label>
+                            </div>
+                            
+                            <button class="add-btn" data-base-price="499">В корзину</button>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-item">
+                        <div class="item-image">
+                            <img src="images/combo-shawarma.png" alt="Комбо Шаурма">
+                        </div>
+                        <div class="item-info">
+                            <h3>Комбо "Шаурма"</h3>
+                            <p class="description"><strong>Шаурма с курицей</strong> + Напиток на выбор + Соус</p>
+                            
+                            <div class="size-selector">
+                                <label class="size-option">
+                                    <input type="radio" name="combo2-size" value="small" checked>
+                                    <span class="size-label">Стандарт</span>
+                                    <span class="size-price">449 ₽</span>
+                                </label>
+                                <label class="size-option">
+                                    <input type="radio" name="combo2-size" value="large">
+                                    <span class="size-label">Большое</span>
+                                    <span class="size-price">549 ₽</span>
+                                </label>
+                            </div>
+                            
+                            <button class="add-btn" data-base-price="449">В корзину</button>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-item">
+                        <div class="item-image">
+                            <img src="images/combo-family.png" alt="Комбо Семейное">
+                        </div>
+                        <div class="item-info">
+                            <h3>Комбо "Семейное"</h3>
+                            <p class="description">2 Классических бургера + 2 Чикенбургера + Большая картошка фри + 4 напитка</p>
+                            
+                            <div class="size-selector">
+                                <label class="size-option">
+                                    <input type="radio" name="combo3-size" value="standard" checked>
+                                    <span class="size-label">На 4 персоны</span>
+                                    <span class="size-price">1299 ₽</span>
+                                </label>
+                            </div>
+                            
+                            <button class="add-btn" data-base-price="1299">В корзину</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Бургеры -->
+                    <div class="menu-item">
+                        <div class="item-image">
+                            <img src="images/burger-classic.png" alt="Классический бургер">
+                        </div>
+                        <div class="item-info">
+                            <h3>Классический бургер</h3>
+                            <p class="description">Сочная говяжья котлета, сыр Чеддер, свежий салат айсберг, помидор, маринованные огурчики, красный лук, фирменный соус, булочка бриошь</p>
+                            <div class="price">239 ₽</div>
+                            <button class="add-btn" data-price="239">В корзину</button>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-item">
+                        <div class="item-image">
+                            <img src="images/burger-cheese.png" alt="Чизбургер">
+                        </div>
+                        <div class="item-info">
+                            <h3>Чизбургер</h3>
+                            <p class="description">Двойной сыр Чеддер и Гауда, говяжья котлета, хрустящий бекон, карамелизированный лук, соус барбекю, булочка с кунжутом</p>
+                            <div class="price">289 ₽</div>
+                            <button class="add-btn" data-price="289">В корзину</button>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-item">
+                        <div class="item-image">
+                            <img src="images/burger-chicken.png" alt="Чикенбургер">
+                        </div>
+                        <div class="item-info">
+                            <h3>Чикенбургер</h3>
+                            <p class="description">Куриная котлета в хрустящей панировке, сыр, свежий салат, помидор, соус цезарь, булочка бриошь</p>
+                            <div class="price">219 ₽</div>
+                            <button class="add-btn" data-price="219">В корзину</button>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-item">
+                        <div class="item-image">
+                            <img src="images/burger-double.png" alt="Дабл бургер">
+                        </div>
+                        <div class="item-info">
+                            <h3>Дабл Бургер</h3>
+                            <p class="description">Две говяжьи котлеты, двойной сыр Чеддер, бекон, салат айсберг, помидор, маринованные огурцы, соус бургер, булочка с кунжутом</p>
+                            <div class="price">389 ₽</div>
+                            <button class="add-btn" data-price="389">В корзину</button>
+                        </div>
+                    </div>
+
+
+
+                    <!-- Шаурма -->
+                    <div class="menu-item">
+                        <div class="item-image">
+                            <img src="images/shawarma-chicken.png" alt="Шаурма с курицей">
+                        </div>
+                        <div class="item-info">
+                            <h3>Шаурма с курицей</h3>
+                            <p class="description">Курица, овощи, соус, лаваш</p>
+                            
+                            <div class="size-selector">
+                                <label class="size-option">
+                                    <input type="radio" name="shawarma1-size" value="small" checked>
+                                    <span class="size-label">Стандартная</span>
+                                    <span class="size-price">199 ₽</span>
+                                </label>
+                                <label class="size-option">
+                                    <input type="radio" name="shawarma1-size" value="large">
+                                    <span class="size-label">Большая</span>
+                                    <span class="size-price">249 ₽</span>
+                                </label>
+                            </div>
+                            
+                            <button class="add-btn" data-base-price="199">В корзину</button>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-item">
+                        <div class="item-image">
+                            <img src="images/shawarma-beef.png" alt="Шаурма с говядиной">
+                        </div>
+                        <div class="item-info">
+                            <h3>Шаурма с говядиной</h3>
+                            <p class="description">Говядина, овощи, соус, лаваш</p>
+                            
+                            <div class="size-selector">
+                                <label class="size-option">
+                                    <input type="radio" name="shawarma2-size" value="small" checked>
+                                    <span class="size-label">Стандартная</span>
+                                    <span class="size-price">229 ₽</span>
+                                </label>
+                                <label class="size-option">
+                                    <input type="radio" name="shawarma2-size" value="large">
+                                    <span class="size-label">Большая</span>
+                                    <span class="size-price">279 ₽</span>
+                                </label>
+                            </div>
+                            
+                            <button class="add-btn" data-base-price="229">В корзину</button>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-item">
+                        <div class="item-image">
+                            <img src="images/shawarma-vegan.png" alt="Вегетарианская шаурма">
+                        </div>
+                        <div class="item-info">
+                            <h3>Вегетарианская шаурма</h3>
+                            <p class="description">Овощи, сыр, соус, лаваш</p>
+                            
+                            <div class="size-selector">
+                                <label class="size-option">
+                                    <input type="radio" name="shawarma3-size" value="small" checked>
+                                    <span class="size-label">Стандартная</span>
+                                    <span class="size-price">179 ₽</span>
+                                </label>
+                                <label class="size-option">
+                                    <input type="radio" name="shawarma3-size" value="large">
+                                    <span class="size-label">Большая</span>
+                                    <span class="size-price">229 ₽</span>
+                                </label>
+                            </div>
+                            
+                            <button class="add-btn" data-base-price="179">В корзину</button>
+                        </div>
+                    </div>
+
+                    <!-- Картофель и снеки -->
+                    <div class="menu-item">
+                        <div class="item-image">
+                            <img src="images/fries-classic.png" alt="Картошка фри классическая">
+                        </div>
+                        <div class="item-info">
+                            <h3>Картошка фри </h3>
+                            <p class="description">Хрустящая картошка с солью</p>
+                            
+                            <div class="size-selector">
+                                <label class="size-option">
+                                    <input type="radio" name="fries1-size" value="small" checked>
+                                    <span class="size-label">Маленькая</span>
+                                    <span class="size-price">99 ₽</span>
+                                </label>
+                                <label class="size-option">
+                                    <input type="radio" name="fries1-size" value="medium">
+                                    <span class="size-label">Средняя</span>
+                                    <span class="size-price">149 ₽</span>
+                                </label>
+                                <label class="size-option">
+                                    <input type="radio" name="fries1-size" value="large">
+                                    <span class="size-label">Большая</span>
+                                    <span class="size-price">199 ₽</span>
+                                </label>
+                            </div>
+                            
+                            <button class="add-btn" data-base-price="99">В корзину</button>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="item-image">
+                            <img src="images/fries-country.jpg" alt="Картошка по-деревенски">
+                        </div>
+                        <div class="item-info">
+                            <h3>Картошка по-деревенски</h3>
+                            <p class="description">С кожурой и специями</p>
+                            
+                            <div class="size-selector">
+                                <label class="size-option">
+                                    <input type="radio" name="fries2-size" value="small" checked>
+                                    <span class="size-label">Маленькая</span>
+                                    <span class="size-price">119 ₽</span>
+                                </label>
+                                <label class="size-option">
+                                    <input type="radio" name="fries2-size" value="medium">
+                                    <span class="size-label">Средняя</span>
+                                    <span class="size-price">169 ₽</span>
+                                </label>
+                                <label class="size-option">
+                                    <input type="radio" name="fries2-size" value="large">
+                                    <span class="size-label">Большая</span>
+                                    <span class="size-price">219 ₽</span>
+                                </label>
+                            </div>
+                            
+                            <button class="add-btn" data-base-price="119">В корзину</button>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="item-image">
+                            <img src="images/nuggets-chicken.png" alt="Наггетсы куриные">
+                        </div>
+                        <div class="item-info">
+                            <h3>Наггетсы куриные</h3>
+                            <p class="description">6 сочных куриных наггетсов</p>
+                            
+                            <div class="size-selector">
+                                <label class="size-option">
+                                    <input type="radio" name="nuggets1-size" value="small" checked>
+                                    <span class="size-label">6 шт</span>
+                                    <span class="size-price">159 ₽</span>
+                                </label>
+                                <label class="size-option">
+                                    <input type="radio" name="nuggets1-size" value="medium">
+                                    <span class="size-label">9 шт</span>
+                                    <span class="size-price">199 ₽</span>
+                                </label>
+                                <label class="size-option">
+                                    <input type="radio" name="nuggets1-size" value="large">
+                                    <span class="size-label">12 шт</span>
+                                    <span class="size-price">239 ₽</span>
+                                </label>
+                            </div>
+                            
+                            <button class="add-btn" data-base-price="159">В корзину</button>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="item-image">
+                            <img src="images/nuggets-cheese.png" alt="Сырные палочки">
+                        </div>
+                        <div class="item-info">
+                            <h3>Сырные палочки</h3>
+                            <p class="description">Хрустящие палочки с моцареллой</p>
+                            
+                            <div class="size-selector">
+                                <label class="size-option">
+                                    <input type="radio" name="nuggets2-size" value="small" checked>
+                                    <span class="size-label">4 шт</span>
+                                    <span class="size-price">149 ₽</span>
+                                </label>
+                                <label class="size-option">
+                                    <input type="radio" name="nuggets2-size" value="medium">
+                                    <span class="size-label">6 шт</span>
+                                    <span class="size-price">189 ₽</span>
+                                </label>
+                                <label class="size-option">
+                                    <input type="radio" name="nuggets2-size" value="large">
+                                    <span class="size-label">8 шт</span>
+                                    <span class="size-price">229 ₽</span>
+                                </label>
+                            </div>
+                            
+                            <button class="add-btn" data-base-price="149">В корзину</button>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="item-image">
+                            <img src="images/onion-rings.png" alt="Луковые кольца">
+                        </div>
+                        <div class="item-info">
+                            <h3>Луковые кольца</h3>
+                            <p class="description">Хрустящие кольца в панировке</p>
+                            
+                            <div class="size-selector">
+                                <label class="size-option">
+                                    <input type="radio" name="snacks1-size" value="small" checked>
+                                    <span class="size-label">6 шт</span>
+                                    <span class="size-price">139 ₽</span>
+                                </label>
+                                <label class="size-option">
+                                    <input type="radio" name="snacks1-size" value="medium">
+                                    <span class="size-label">9 шт</span>
+                                    <span class="size-price">179 ₽</span>
+                                </label>
+                                <label class="size-option">
+                                    <input type="radio" name="snacks1-size" value="large">
+                                    <span class="size-label">12 шт</span>
+                                    <span class="size-price">219 ₽</span>
+                                </label>
+                            </div>
+                            
+                            <button class="add-btn" data-base-price="139">В корзину</button>
+                        </div>
+                    </div>
+
+                    <!-- Мороженое -->
+                    <div class="menu-item">
+                        <div class="item-image">
+                            <img src="images/icecream-vanilla.png" alt="Пломбир ванильный">
+                        </div>
+                        <div class="item-info">
+                            <h3>Пломбир ванильный</h3>
+                            <p class="description">Классическое ванильное мороженое</p>
+                            
+                            <div class="size-selector">
+                                <label class="size-option">
+                                    <input type="radio" name="icecream1-size" value="small" checked>
+                                    <span class="size-label">Шарик</span>
+                                    <span class="size-price">89 ₽</span>
+                                </label>
+                                <label class="size-option">
+                                    <input type="radio" name="icecream1-size" value="medium">
+                                    <span class="size-label">2 шарика</span>
+                                    <span class="size-price">149 ₽</span>
+                                </label>
+                                <label class="size-option">
+                                    <input type="radio" name="icecream1-size" value="large">
+                                    <span class="size-label">Стакан</span>
+                                    <span class="size-price">199 ₽</span>
+                                </label>
+                            </div>
+                            
+                            <button class="add-btn" data-base-price="89">В корзину</button>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-item">
+                        <div class="item-image">
+                            <img src="images/icecream-chocolate.png" alt="Шоколадное мороженое">
+                        </div>
+                        <div class="item-info">
+                            <h3>Шоколадное мороженое</h3>
+                            <p class="description">Насыщенное шоколадное мороженое</p>
+                            
+                            <div class="size-selector">
+                                <label class="size-option">
+                                    <input type="radio" name="icecream2-size" value="small" checked>
+                                    <span class="size-label">Шарик</span>
+                                    <span class="size-price">89 ₽</span>
+                                </label>
+                                <label class="size-option">
+                                    <input type="radio" name="icecream2-size" value="medium">
+                                    <span class="size-label">2 шарика</span>
+                                    <span class="size-price">149 ₽</span>
+                                </label>
+                                <label class="size-option">
+                                    <input type="radio" name="icecream2-size" value="large">
+                                    <span class="size-label">Стакан</span>
+                                    <span class="size-price">199 ₽</span>
+                                </label>
+                            </div>
+                            
+                            <button class="add-btn" data-base-price="89">В корзину</button>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-item">
+                        <div class="item-image">
+                            <img src="images/icecream-strawberry.png" alt="Клубничное мороженое">
+                        </div>
+                        <div class="item-info">
+                            <h3>Клубничное мороженое</h3>
+                            <p class="description">Нежное мороженое с клубникой</p>
+                            
+                            <div class="size-selector">
+                                <label class="size-option">
+                                    <input type="radio" name="icecream3-size" value="small" checked>
+                                    <span class="size-label">Шарик</span>
+                                    <span class="size-price">89 ₽</span>
+                                </label>
+                                <label class="size-option">
+                                    <input type="radio" name="icecream3-size" value="medium">
+                                    <span class="size-label">2 шарика</span>
+                                    <span class="size-price">149 ₽</span>
+                                </label>
+                                <label class="size-option">
+                                    <input type="radio" name="icecream3-size" value="large">
+                                    <span class="size-label">Стакан</span>
+                                    <span class="size-price">199 ₽</span>
+                                </label>
+                            </div>
+                            
+                            <button class="add-btn" data-base-price="89">В корзину</button>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-item">
+                        <div class="item-image">
+                            <img src="images/icecream-topping.png" alt="Мороженое с топпингом">
+                        </div>
+                        <div class="item-info">
+                            <h3>Мороженое с топпингом</h3>
+                            <p class="description">Мороженое + сироп на выбор</p>
+                            
+                            <div class="size-selector">
+                                <label class="size-option">
+                                    <input type="radio" name="icecream4-size" value="small" checked>
+                                    <span class="size-label">Шарик</span>
+                                    <span class="size-price">129 ₽</span>
+                                </label>
+                                <label class="size-option">
+                                    <input type="radio" name="icecream4-size" value="medium">
+                                    <span class="size-label">2 шарика</span>
+                                    <span class="size-price">189 ₽</span>
+                                </label>
+                                <label class="size-option">
+                                    <input type="radio" name="icecream4-size" value="large">
+                                    <span class="size-label">Стакан</span>
+                                    <span class="size-price">239 ₽</span>
+                                </label>
+                            </div>
+                            
+                            <button class="add-btn" data-base-price="129">В корзину</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Напитки -->
+                    <div class="menu-item">
+                        <div class="item-image">
+                            <img src="images/drink-cola.png" alt="Кола">
+                        </div>
+                        <div class="item-info">
+                            <h3>Кола</h3>
+                            <p class="description">Освежающий газированный напиток</p>
+                            
+                            <div class="size-selector">
+                                <label class="size-option">
+                                    <input type="radio" name="drink1-size" value="small" checked>
+                                    <span class="size-label">0.3л</span>
+                                    <span class="size-price">89 ₽</span>
+                                </label>
+                                <label class="size-option">
+                                    <input type="radio" name="drink1-size" value="medium">
+                                    <span class="size-label">0.5л</span>
+                                    <span class="size-price">119 ₽</span>
+                                </label>
+                                <label class="size-option">
+                                    <input type="radio" name="drink1-size" value="large">
+                                    <span class="size-label">1л</span>
+                                    <span class="size-price">179 ₽</span>
+                                </label>
+                            </div>
+                            
+                            <button class="add-btn" data-base-price="89">В корзину</button>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-item">
+                        <div class="item-image">
+                            <img src="images/drink-fanta.png" alt="Фанта">
+                        </div>
+                        <div class="item-info">
+                            <h3>Фанта</h3>
+                            <p class="description">Апельсиновый газированный напиток</p>
+                            
+                            <div class="size-selector">
+                                <label class="size-option">
+                                    <input type="radio" name="drink2-size" value="small" checked>
+                                    <span class="size-label">0.3л</span>
+                                    <span class="size-price">89 ₽</span>
+                                </label>
+                                <label class="size-option">
+                                    <input type="radio" name="drink2-size" value="medium">
+                                    <span class="size-label">0.5л</span>
+                                    <span class="size-price">119 ₽</span>
+                                </label>
+                                <label class="size-option">
+                                    <input type="radio" name="drink2-size" value="large">
+                                    <span class="size-label">1л</span>
+                                    <span class="size-price">179 ₽</span>
+                                </label>
+                            </div>
+                            
+                            <button class="add-btn" data-base-price="89">В корзину</button>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-item">
+                        <div class="item-image">
+                            <img src="images/drink-sprite.png" alt="Спрайт">
+                        </div>
+                        <div class="item-info">
+                            <h3>Спрайт</h3>
+                            <p class="description">Лимон-лаймовый напиток</p>
+                            
+                            <div class="size-selector">
+                                <label class="size-option">
+                                    <input type="radio" name="drink3-size" value="small" checked>
+                                    <span class="size-label">0.3л</span>
+                                    <span class="size-price">89 ₽</span>
+                                </label>
+                                <label class="size-option">
+                                    <input type="radio" name="drink3-size" value="medium">
+                                    <span class="size-label">0.5л</span>
+                                    <span class="size-price">119 ₽</span>
+                                </label>
+                                <label class="size-option">
+                                    <input type="radio" name="drink3-size" value="large">
+                                    <span class="size-label">1л</span>
+                                    <span class="size-price">179 ₽</span>
+                                </label>
+                            </div>
+                            
+                            <button class="add-btn" data-base-price="89">В корзину</button>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-item">
+                        <div class="item-image">
+                            <img src="images/drink-juice.png" alt="Сок яблочный">
+                        </div>
+                        <div class="item-info">
+                            <h3>Сок яблочный</h3>
+                            <p class="description">Натуральный яблочный сок</p>
+                            
+                            <div class="size-selector">
+                                <label class="size-option">
+                                    <input type="radio" name="drink4-size" value="small" checked>
+                                    <span class="size-label">0.3л</span>
+                                    <span class="size-price">79 ₽</span>
+                                </label>
+                                <label class="size-option">
+                                    <input type="radio" name="drink4-size" value="medium">
+                                    <span class="size-label">0.5л</span>
+                                    <span class="size-price">109 ₽</span>
+                                </label>
+                                <label class="size-option">
+                                    <input type="radio" name="drink4-size" value="large">
+                                    <span class="size-label">1л</span>
+                                    <span class="size-price">159 ₽</span>
+                                </label>
+                            </div>
+                            
+                            <button class="add-btn" data-base-price="79">В корзину</button>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-item">
+                        <div class="item-image">
+                            <img src="images/drink-water.png" alt="Вода негазированная">
+                        </div>
+                        <div class="item-info">
+                            <h3>Вода негазированная</h3>
+                            <p class="description">Питьевая вода</p>
+                            
+                            <div class="size-selector">
+                                <label class="size-option">
+                                    <input type="radio" name="drink5-size" value="small" checked>
+                                    <span class="size-label">0.5л</span>
+                                    <span class="size-price">59 ₽</span>
+                                </label>
+                                <label class="size-option">
+                                    <input type="radio" name="drink5-size" value="medium">
+                                    <span class="size-label">1л</span>
+                                    <span class="size-price">89 ₽</span>
+                                </label>
+                                <label class="size-option">
+                                    <input type="radio" name="drink5-size" value="large">
+                                    <span class="size-label">1.5л</span>
+                                    <span class="size-price">119 ₽</span>
+                                </label>
+                            </div>
+                            
+                            <button class="add-btn" data-base-price="59">В корзину</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2025 FastFood Express</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
